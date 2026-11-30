@@ -8,7 +8,7 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function tgl(i) { var d = new Date(i); return d.getDate() + ' ' + BLN[d.getMonth()] + ' ' + d.getFullYear(); }
   function menit(a) { return a.minutes || Math.max(1, Math.round((a.html || '').replace(/<[^>]*>/g, ' ').trim().split(/\s+/).length / 200)); }
-  function href(a) { return (!a.html && a.legacyUrl && a.legacyUrl.replace(/\.html$/i, '')) || 'detail?slug=' + encodeURIComponent(a.slug); }
+  function href(a) { return (!a.html && a.legacyUrl && '/' + a.legacyUrl.replace(/\.html$/i, '').replace(/^\//, '')) || '/detail?slug=' + encodeURIComponent(a.slug); }
   function isImg(u) { return /^(https?:\/\/|assets\/|\/media\/)/i.test(u || ''); }
   var SITE = 'https://noctapos.id'; /* selalu domain utama, supaya canonical sama dengan yang dibuat server */
   function absUrl(u) { return /^https?:/i.test(u) ? u : SITE + '/' + String(u).replace(/^\//, ''); }
@@ -92,10 +92,10 @@
   if (root) {
     var slug = new URLSearchParams(location.search).get('slug') || '';
     S.getBySlug(slug).then(function (a) {
-      if (!a) { setMeta('robots', 'noindex'); root.innerHTML = '<div class="post"><p class="crumb"><a href="artikel.html">&lsaquo; Semua artikel</a></p><h1>Artikel tidak ditemukan</h1><p>Artikel yang kamu cari belum ada atau sudah dihapus.</p></div>'; return; }
+      if (!a) { setMeta('robots', 'noindex'); root.innerHTML = '<div class="post"><p class="crumb"><a href="/artikel">&lsaquo; Semua artikel</a></p><h1>Artikel tidak ditemukan</h1><p>Artikel yang kamu cari belum ada atau sudah dihapus.</p></div>'; return; }
       seo(a, { path: 'detail', brand: 'NoctaPOS', crumbs: [['Beranda', '/'], ['Artikel', 'artikel']] });
       var tg = (a.tags || []).map(function (t, i) { return '<span class="tg t' + (i + (a.grad | 0)) % 5 + '">' + esc(t) + '</span>'; }).join('');
-      root.innerHTML = '<article class="post"><p class="crumb"><a href="artikel.html">&lsaquo; Semua artikel</a></p><div class="am-tags" style="justify-content:flex-start;margin-top:14px">' + tg + '</div><h1>' + esc(a.title) + '</h1><p class="meta">' + tgl(a.createdAt) + ' &middot; ' + menit(a) + ' menit baca</p>' + cover(a, 'post') + '<p class="lead">' + esc(a.excerpt) + '</p>' + clean(a.html) +
+      root.innerHTML = '<article class="post"><p class="crumb"><a href="/artikel">&lsaquo; Semua artikel</a></p><div class="am-tags" style="justify-content:flex-start;margin-top:14px">' + tg + '</div><h1>' + esc(a.title) + '</h1><p class="meta">' + tgl(a.createdAt) + ' &middot; ' + menit(a) + ' menit baca</p>' + cover(a, 'post') + '<p class="lead">' + esc(a.excerpt) + '</p>' + clean(a.html) +
         '<div class="post-cta"><div><b style="font-size:20px">Coba NoctaPOS gratis</b><p style="font-size:15px;opacity:.8;margin:4px 0 0">Kas cocok, stok jelas, tetap jalan saat offline.</p></div><a data-app="daftar" href="https://app.noctapos.id/daftar" class="btn btn-em">Coba Gratis &rarr;</a></div><h3 class="rel-h">Artikel lainnya</h3><div class="rel-grid" id="relGrid"></div></article>';
       /* 2 artikel lain: yang sekategori didahulukan (tautan internal yang relevan) */
       S.list({ published: true }).then(function (l) {
@@ -124,7 +124,7 @@
     return out;
   }
   var CAT_LIMIT = 6;
-  function gHref(a) { return 'panduan-detail?slug=' + encodeURIComponent(a.slug); }
+  function gHref(a) { return '/panduan-detail?slug=' + encodeURIComponent(a.slug); }
   function gCard(a) {
     return '<a class="gd-card" href="' + esc(gHref(a)) + '"><span class="gd-ic">' + gIcon(a.category) + '</span><span class="gd-tx"><small>' + esc(a.category) + '</small><b>' + esc(a.title) + '</b><span>' + esc(a.excerpt) + '</span></span><span class="gd-go" aria-hidden="true">&rarr;</span></a>';
   }
@@ -182,19 +182,19 @@
     Promise.all([S.getBySlug(gs, 'panduan'), S.list({ published: true, type: 'panduan' }), S.cats('panduan')]).then(function (r) {
       var a = r[0], all = r[1];
       var home = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Beranda"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>';
-      if (!a) { setMeta('robots', 'noindex'); gPost.innerHTML = '<div class="gd-main" style="grid-column:1/-1"><h1>Panduan tidak ditemukan</h1><p>Panduan yang kamu cari belum ada atau sudah dihapus.</p><p><a class="btn btn-em" href="panduan-pengguna.html">&lsaquo; Kembali ke Pusat Panduan</a></p></div>'; return; }
+      if (!a) { setMeta('robots', 'noindex'); gPost.innerHTML = '<div class="gd-main" style="grid-column:1/-1"><h1>Panduan tidak ditemukan</h1><p>Panduan yang kamu cari belum ada atau sudah dihapus.</p><p><a class="btn btn-em" href="/panduan-pengguna">&lsaquo; Kembali ke Pusat Panduan</a></p></div>'; return; }
       seo(a, { path: 'panduan-detail', brand: 'Panduan NoctaPOS', crumbs: [['Beranda', '/'], ['Pusat Panduan', 'panduan-pengguna'], [a.category, 'panduan-pengguna?cat=' + encodeURIComponent(a.category)]] });
       var same = all.filter(function (x) { return x.category === a.category; }).reverse(), idx = same.map(function (x) { return x.id; }).indexOf(a.id);
-      var others = catList(all, r[2]).filter(function (c) { return c.n !== a.category; }).map(function (c) { return '<a href="panduan-pengguna.html?cat=' + encodeURIComponent(c.n) + '">' + esc(c.n) + '</a>'; }).join('');
-      var side = '<aside class="gd-side"><form class="gd-sq" action="panduan-pengguna.html" role="search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input name="q" placeholder="Cari panduan…" aria-label="Cari panduan"></form><h2>Lainnya dalam ' + esc(a.category) + '</h2><nav class="gd-sl">' +
+      var others = catList(all, r[2]).filter(function (c) { return c.n !== a.category; }).map(function (c) { return '<a href="/panduan-pengguna?cat=' + encodeURIComponent(c.n) + '">' + esc(c.n) + '</a>'; }).join('');
+      var side = '<aside class="gd-side"><form class="gd-sq" action="/panduan-pengguna" role="search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input name="q" placeholder="Cari panduan…" aria-label="Cari panduan"></form><h2>Lainnya dalam ' + esc(a.category) + '</h2><nav class="gd-sl">' +
         same.map(function (x) { return '<a href="' + esc(gHref(x)) + '"' + (x.id === a.id ? ' class="on" aria-current="page"' : '') + '>' + esc(x.title) + '</a>'; }).join('') + '</nav><h2>Kategori lain</h2><nav class="gd-sl">' + others + '</nav></aside>';
       var pn = (idx > 0 ? '<a class="gd-pn" href="' + esc(gHref(same[idx - 1])) + '"><small>&larr; Sebelumnya</small>' + esc(same[idx - 1].title) + '</a>' : '<span></span>') + (idx >= 0 && idx < same.length - 1 ? '<a class="gd-pn nx" href="' + esc(gHref(same[idx + 1])) + '"><small>Berikutnya &rarr;</small>' + esc(same[idx + 1].title) + '</a>' : '<span></span>');
-      var main = '<main class="gd-main"><nav class="gd-bc" aria-label="Breadcrumb"><a href="index.html">' + home + '</a><i>&rsaquo;</i><a href="panduan-pengguna.html">Pusat Panduan</a><i>&rsaquo;</i><a href="panduan-pengguna.html?cat=' + encodeURIComponent(a.category) + '">' + esc(a.category) + '</a><i>&rsaquo;</i><span>' + esc(a.title) + '</span></nav>' +
+      var main = '<main class="gd-main"><nav class="gd-bc" aria-label="Breadcrumb"><a href="/">' + home + '</a><i>&rsaquo;</i><a href="/panduan-pengguna">Pusat Panduan</a><i>&rsaquo;</i><a href="/panduan-pengguna?cat=' + encodeURIComponent(a.category) + '">' + esc(a.category) + '</a><i>&rsaquo;</i><span>' + esc(a.title) + '</span></nav>' +
         '<h1>' + esc(a.title) + '</h1><p class="gd-meta">' + tgl(a.updatedAt || a.createdAt) + ' &middot; ' + menit(a) + ' menit baca</p>' +
         (isImg(a.cover) ? '<img class="gd-cover" src="' + esc(a.cover) + '" alt="' + esc(a.coverAlt || a.title) + '" decoding="async" style="aspect-ratio:16/9;object-fit:cover;object-position:center ' + (/^(top|bottom)$/.test(a.coverPos) ? a.coverPos : 'center') + '">' : '') +
         '<div class="gd-body" id="gdBody">' + clean(a.html || '<p>' + esc(a.excerpt) + '</p>') + '</div>' +
         '<div class="gd-fb" id="gdFb"><b>Apakah panduan ini membantu?</b><span><button type="button" data-v="1">Ya</button><button type="button" data-v="0">Belum</button></span></div>' +
-        '<div class="gd-pns">' + pn + '</div><div class="gd-help2"><div><b>Masih butuh bantuan?</b><p>Tim kami siap membantu kalau langkah di atas belum menyelesaikan masalahmu.</p></div><a class="btn btn-em" href="contact.html">Hubungi Kami &rarr;</a></div></main>';
+        '<div class="gd-pns">' + pn + '</div><div class="gd-help2"><div><b>Masih butuh bantuan?</b><p>Tim kami siap membantu kalau langkah di atas belum menyelesaikan masalahmu.</p></div><a class="btn btn-em" href="/contact">Hubungi Kami &rarr;</a></div></main>';
       gPost.innerHTML = side + main + '<aside class="gd-toc" id="gdToc" hidden><h2>Di halaman ini</h2><nav></nav></aside>';
       var body = $('#gdBody'), used = {}, hs = body.querySelectorAll('h2,h3');
       if (hs.length) {

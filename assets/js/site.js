@@ -535,7 +535,7 @@ $$('.chip').forEach(c=>c.addEventListener('click',()=>{$$('.chip').forEach(x=>x.
   function paint(key, supportOn) {
     links().forEach(function (a) {
       var h = (a.getAttribute('href') || ''), hash = h.indexOf('#') > -1 ? h.split('#')[1] : '';
-      var on = key === 'kontak' ? /contact\.html/.test(h) : (key && hash === key);
+      var on = key === 'kontak' ? /\/contact(\.html)?\/?$/.test(h) : (key && hash === key);
       a.classList.toggle('active', !!on);
     });
     dds().forEach(function (b) { b.classList.toggle('active', !!supportOn); });
@@ -559,7 +559,7 @@ $$('.chip').forEach(c=>c.addEventListener('click',()=>{$$('.chip').forEach(x=>x.
     addEventListener('resize', onScroll);
     addEventListener('hashchange', onScroll);
     check();
-  } else if (/contact\.html/.test(path)) {
+  } else if (/\/contact(\.html)?\/?$/.test(path)) {
     paint('kontak', false);
   } else if (/artikel/.test(path)) {
     paint('artikel', false);
