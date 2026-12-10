@@ -93,23 +93,91 @@
         statLunas: document.getElementById('statLunas')
       };
 
-      function loadData() {
+      /* ---------- penyimpanan: Cloudflare D1 lewat /api/admin/prospects ---------- */
+      const API = '/api/admin/prospects';
+      let synced = new Map();           // id -> JSON yang sudah ada di server
+      let queue = Promise.resolve();    // request dijalankan berurutan
+      let pending = 0;
+
+      async function api(url, opt = {}) {
+        const res = await fetch(url, { credentials: 'same-origin', cache: 'no-store', ...opt });
+        const body = await res.json().catch(() => null);
+        if (res.status === 401) throw new Error('Sesi login habis, muat ulang halaman.');
+        if (!res.ok || body === null) throw new Error((body && body.error) || `Gagal (${res.status}).`);
+        return body;
+      }
+
+      const upload = items => api(API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(items)
+      });
+
+      function enqueue(task, label) {
+        pending++;
+        queue = queue.then(task)
+          .catch(err => showToast(`${label}: ${err.message}`))
+          .finally(() => { pending--; });
+      }
+
+      const isDirty = p => synced.get(p.id) !== JSON.stringify(p);
+      const deletedIds = () => {
+        const ids = new Set(state.prospects.map(p => p.id));
+        return [...synced.keys()].filter(id => !ids.has(id));
+      };
+
+      // Pindahkan data lama di browser ini ke server (sekali saja, salinan lokal tidak dihapus)
+      async function migrateLocal() {
+        let items = [];
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          const parsed = raw ? JSON.parse(raw) : [];
-          state.prospects = Array.isArray(parsed) ? parsed : [];
-        } catch (err) {
-          state.prospects = [];
-        }
+          if (localStorage.getItem(STORAGE_KEY + '_migrated')) return;
+          items = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        } catch (err) { return; }
+        if (!Array.isArray(items)) return;
+        items = items.filter(p => p && p.id);
+        for (let i = 0; i < items.length; i += 500) await upload(items.slice(i, i + 500));
+        try { localStorage.setItem(STORAGE_KEY + '_migrated', '1'); } catch (err) {}
+      }
+
+      function loadData() {
+        enqueue(async () => {
+          await migrateLocal();
+          const server = await api(API);
+          const removed = new Set(deletedIds());
+          const local = state.prospects.filter(isDirty);
+          const localIds = new Set(local.map(p => p.id));
+          synced = new Map(server.map(p => [p.id, JSON.stringify(p)]));
+          state.prospects = server.filter(p => !removed.has(p.id) && !localIds.has(p.id)).concat(local);
+          renderTracker();
+          if (local.length || removed.size) saveData();   // ulangi yang sebelumnya gagal
+        }, 'Gagal memuat data');
       }
 
       function saveData() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.prospects));
-        } catch (err) {
-          showToast('Gagal menyimpan ke browser (penyimpanan penuh/diblokir).');
-        }
+        enqueue(async () => {
+          const changed = state.prospects.filter(isDirty);
+          for (let i = 0; i < changed.length; i += 500) {
+            const part = changed.slice(i, i + 500);
+            const snapshot = part.map(p => [p.id, JSON.stringify(p)]);
+            await upload(part);
+            snapshot.forEach(([id, json]) => synced.set(id, json));
+          }
+          for (const id of deletedIds()) {
+            await api(`${API}?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
+            synced.delete(id);
+          }
+        }, 'Belum tersimpan ke server');
       }
+
+      window.addEventListener('beforeunload', e => {
+        if (pending || state.prospects.some(isDirty) || deletedIds().length) {
+          e.preventDefault();
+          e.returnValue = '';
+        }
+      });
+
+      // Muat data terbaru setiap tab WA Outreach dibuka (setelah login)
+      document.querySelector('[data-tab="wa"]').addEventListener('click', loadData);
 
       let toastTimer = null;
       function showToast(msg) {
@@ -791,14 +859,6 @@
       }
 
       // Init
-      loadData();
       renderPreview(true);
       renderTracker();
     })();
-  
-
-// Perpindahan tab untuk WA Outreach (cadangan bila skrip admin belum mengenali tab baru)
-document.querySelectorAll('.tab[data-tab]').forEach(t => t.addEventListener('click', () => setTimeout(() => {
-  document.querySelectorAll('.tab[data-tab]').forEach(x => x.classList.toggle('on', x === t));
-  document.querySelectorAll('[data-view]').forEach(v => { v.hidden = v.dataset.view !== t.dataset.tab; });
-}, 0)));
