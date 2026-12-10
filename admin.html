@@ -161,6 +161,63 @@ summary::-webkit-details-marker{display:none}summary::after{content:'+';font-siz
 .edsize{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:12px;color:var(--muted)}.edsize button{min-height:28px;padding:0 11px;font-size:12px;border-radius:8px}.edsize button.on{background:var(--em-soft);border-color:var(--em);color:var(--em-d)}
 @media(max-width:860px){.ed{grid-template-columns:1fr}.nav{order:3;flex-basis:100%;overflow-x:auto}.tab{min-height:40px}}
 @media(max-width:560px){.cols{grid-template-columns:1fr}.row{flex-direction:column;align-items:flex-start}.addrow{flex-direction:column}.card{padding:16px}.actions{margin:18px -16px -16px;padding:12px 16px}.wordmark{font-size:30px}}
+/* ========== WhatsApp outreach ========== */
+#wa{display:flex;flex-direction:column;gap:16px}
+.wa-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.wa-head h1{font:700 19px Poppins,sans-serif}
+.wa-local{font-size:11.5px;font-weight:600;padding:4px 11px;border-radius:99px;background:var(--em-soft);color:var(--em-d)}
+#wa .workspace-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:16px;align-items:start}
+#wa .card-header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--bd)}
+#wa .card-title{font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
+#wa .step-dot{width:22px;height:22px;border-radius:50%;background:var(--em-soft);color:var(--em-d);font-size:12px;display:inline-grid;place-items:center;flex-shrink:0}
+#wa .form-group{margin-bottom:14px}#wa .form-group:last-child{margin-bottom:0}
+#wa .field-label{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:0 0 6px}
+#wa .field-hint{font-size:11.5px;font-weight:400;color:var(--muted)}
+#wa .row-2,#wa .btn-row,#wa .biz-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#wa .row-2>div{display:flex;flex-direction:column;justify-content:space-between}
+#wa .pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#wa .stage-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:3px;border-radius:var(--r);background:rgba(11,25,51,.06)}
+#wa .stage-btn{border:0;background:transparent;min-height:34px;padding:4px 6px;font-size:12.5px;border-radius:9px;color:var(--muted)}
+#wa .stage-btn.active{background:#fff;color:var(--em-d);font-weight:600;box-shadow:0 1px 3px rgba(11,25,51,.15)}
+#wa .chip-group{display:flex;flex-wrap:wrap;gap:6px}
+#wa .chip{min-height:32px;padding:0 13px;border-radius:99px;font-size:12.5px}
+#wa .chip.active{background:var(--em);border-color:var(--em);color:#fff}
+#wa .select-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;padding:9px 12px;text-align:left;line-height:1.4;color:var(--ink)}
+#wa .select-card.active{border-color:var(--em);background:var(--em-soft)}
+#wa .select-card-title{font-size:13px;font-weight:600}#wa .select-card-sub{font-size:11.5px;font-weight:400;color:var(--muted)}
+#wa .pkg-price{font-size:12px;font-weight:600;color:var(--em-d)}
+#wa .toggle-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0;padding:10px 12px;border:1px solid var(--bd);border-radius:var(--r);font-weight:400;cursor:pointer}
+#wa .toggle-row input{width:18px;height:18px;padding:0;flex-shrink:0;accent-color:var(--em)}
+#wa .wa-stage{background:#ECE5DD;border-radius:var(--r);padding:12px;margin-bottom:12px}
+#wa .wa-bubble{background:#DCF8C6;border-radius:10px;padding:10px}
+#wa .wa-textarea{display:block;min-height:340px;padding:2px;border:0;box-shadow:none;background:transparent;font:13.5px/1.5 system-ui,sans-serif}
+#wa .preview-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:6px}
+#wa .link-btn{min-height:28px;padding:0;border:0;background:none;color:var(--em-d);font-size:12.5px;text-decoration:underline}
+#wa .btn{min-height:44px;font-weight:600}
+#wa .btn-wa{background:var(--em);border-color:var(--em);color:#fff}#wa .btn-wa:hover{background:var(--em-d)}
+#wa .btn-primary{background:var(--ink);border-color:var(--ink);color:#fff}#wa .btn-primary:hover{opacity:.9}
+#wa .btn-outline{min-height:34px;padding:0 13px;font-size:12.5px;font-weight:500}
+#wa .sub-actions,#wa .toolbar-btns{display:flex;gap:8px;flex-wrap:wrap}#wa .sub-actions{justify-content:space-between;margin-top:10px}
+#wa .edit-banner{display:none;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;padding:8px 12px;border-radius:var(--r);background:var(--warn-soft);color:#7a5200;font-size:12.5px;font-weight:600}
+#wa .edit-banner.show{display:flex}
+#wa .stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
+#wa .stat-box{display:block;padding:10px 12px;text-align:left;color:var(--ink)}
+#wa .stat-box.active{border-color:var(--em);background:var(--em-soft)}
+#wa .stat-num{font-size:20px;font-weight:600}#wa .stat-label{font-size:11.5px;color:var(--muted)}
+#wa .tracker-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}#wa .search-wrap{flex:1;min-width:210px}
+#wa #filterStatusSelect{width:auto}
+#wa .prospect-list{display:flex;flex-direction:column;gap:10px}
+#wa .prospect-item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--bd);border-radius:var(--r)}
+#wa .prospect-name-row,#wa .prospect-meta{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+#wa .prospect-name{font-weight:600}#wa .prospect-meta,#wa .prospect-note{font-size:12px;color:var(--muted)}#wa .prospect-note{margin-top:4px}
+#wa .badge{letter-spacing:0}#wa .badge-biz{background:rgba(11,25,51,.07);color:var(--ink)}
+#wa .status-select{width:auto;min-width:175px;padding:6px 10px;font-size:12.5px;font-weight:600}
+#wa .status-sudah_dichat{background:#EFF6FF;color:#1D4ED8;-webkit-text-fill-color:#1D4ED8}#wa .status-respon{background:#FFFBEB;color:#B45309;-webkit-text-fill-color:#B45309}#wa .status-trial{background:#F5F3FF;color:#6D28D9;-webkit-text-fill-color:#6D28D9}#wa .status-lunas{background:#ECFDF5;color:#047857;-webkit-text-fill-color:#047857}#wa .status-skip{background:#F1F5F9;color:#64748B;-webkit-text-fill-color:#64748B}
+#wa .item-actions{display:flex;gap:6px;flex-wrap:wrap}#wa .btn-mini{min-height:32px;padding:0 11px;font-size:12px;border-radius:9px}#wa .btn-mini.danger:hover{border-color:#b3372b;color:#b3372b}
+#wa .empty-state{text-align:center;padding:32px 16px;color:var(--muted);border:1.5px dashed var(--bds);border-radius:var(--r)}
+#toast{position:fixed;left:50%;bottom:22px;z-index:110;width:max-content;max-width:92vw;margin:0;padding:10px 18px;border-radius:99px;background:var(--ink);color:#fff;font-size:13px;font-weight:500;transform:translateX(-50%);opacity:0;visibility:hidden;transition:.2s}
+#toast.show{opacity:1;visibility:visible}
+@media(max-width:860px){#wa .workspace-grid,#wa .prospect-item{grid-template-columns:minmax(0,1fr)}#wa .stats-grid{grid-template-columns:1fr 1fr}#wa .status-select{width:100%}}
+@media(max-width:520px){#wa .row-2,#wa .pkg-grid,#wa .btn-row{grid-template-columns:1fr}#wa .stage-btn{font-size:11.5px}}
 </style></head><body>
 
 <div class="blobs" aria-hidden="true"><i class="b1"></i><i class="b2"></i></div>
@@ -192,6 +249,7 @@ summary::-webkit-details-marker{display:none}summary::after{content:'+';font-siz
     <button type="button" class="tab on" data-tab="editor">Editor</button>
     <button type="button" class="tab" data-tab="list">Konten</button>
     <button type="button" class="tab" data-tab="cats">Kategori</button>
+    <button type="button" class="tab" data-tab="wa">WA Outreach</button>
   </nav>
   <div class="hact"><span class="who" id="who"></span><a href="/artikel" target="_blank" rel="noopener">Blog &rarr;</a><a href="/panduan-pengguna" target="_blank" rel="noopener">Panduan &rarr;</a><button id="logout" type="button" class="sm">Keluar</button></div>
 </div></header>
@@ -294,6 +352,213 @@ summary::-webkit-details-marker{display:none}summary::after{content:'+';font-siz
 </div>
 </section>
 
+
+<!-- ========== WHATSAPP OUTREACH ========== -->
+<section data-view="wa" id="wa" hidden>
+<div class="wa-head"><div><h1>WhatsApp Outreach</h1><p class="sub">Template WA Founding Member &amp; Tracker Prospek Lokal</p></div><span class="wa-local">Data tersimpan di browser</span></div>
+    <section class="workspace-grid">
+
+      <!-- PANEL KIRI: INPUT MANUAL -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="step-dot">1</span> Atur Prospek &amp; Template</div>
+          <button type="button" class="link-btn" id="btnResetForm">Reset Form</button>
+        </div>
+
+        <div id="editBanner" class="edit-banner">
+          <span id="editBannerText">Sedang update data prospek</span>
+          <button type="button" class="link-btn" style="color:#92400E;" id="btnCancelEdit">Batal Update</button>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label">Tahap Pesan</label>
+          <div class="stage-tabs" role="tablist" aria-label="Tahap Pesan">
+            <button type="button" class="stage-btn active" data-stage="awal">Penawaran Awal</button>
+            <button type="button" class="stage-btn" data-stage="followup">Follow-Up</button>
+            <button type="button" class="stage-btn" data-stage="aktivasi">Aktivasi &amp; Referral</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label">Sapaan Target <span class="field-hint">Default: Bos</span></label>
+          <div class="chip-group" id="greetingChips">
+            <button type="button" class="chip active" data-greeting="Bos">Bos</button>
+            <button type="button" class="chip" data-greeting="Mas">Mas</button>
+            <button type="button" class="chip" data-greeting="Mbak">Mbak</button>
+            <button type="button" class="chip" data-greeting="Kak">Kak</button>
+            <button type="button" class="chip" data-greeting="Bang">Bang</button>
+            <button type="button" class="chip" data-greeting="Pak">Pak</button>
+            <button type="button" class="chip" data-greeting="Bu">Bu</button>
+            <button type="button" class="chip" data-greeting="">Tanpa Sapaan</button>
+          </div>
+        </div>
+
+        <div class="form-group row-2">
+          <div>
+            <label class="field-label" for="inputNama">Nama Kontak <span class="field-hint">Opsional</span></label>
+            <input type="text" id="inputNama" class="input" placeholder="Misal: Andi" autocomplete="off">
+          </div>
+          <div>
+            <label class="field-label" for="inputUsaha">Nama Usaha / Toko <span class="field-hint">Opsional</span></label>
+            <input type="text" id="inputUsaha" class="input" placeholder="Misal: Berkah Cell" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label">Jenis Bisnis</label>
+          <div class="biz-grid" id="bizGrid">
+            <button type="button" class="select-card active" data-biz="konter">
+              <span class="select-card-title">Konter &amp; BRILink</span>
+              <span class="select-card-sub">Kas laci, saldo bank, SN/IMEI</span>
+            </button>
+            <button type="button" class="select-card" data-biz="ritel">
+              <span class="select-card-title">Warung / Ritel</span>
+              <span class="select-card-sub">Stok, barcode, kasbon, laba rugi</span>
+            </button>
+            <button type="button" class="select-card" data-biz="fnb">
+              <span class="select-card-title">F&amp;B / Kedai</span>
+              <span class="select-card-sub">HPP resep, non-stok, kasir cepat</span>
+            </button>
+            <button type="button" class="select-card" data-biz="umum">
+              <span class="select-card-title">Umum / Jasa</span>
+              <span class="select-card-sub">Pembukuan rapi, absensi, AI</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group" id="pkgGroup">
+          <label class="field-label">Highlight Paket &amp; Harga <span class="field-hint">Promo 1 Bln Dapat 2 Bln</span></label>
+          <div class="pkg-grid" id="pkgGrid">
+            <button type="button" class="select-card active" data-pkg="starter">
+              <span class="select-card-title">Starter</span>
+              <span class="pkg-price">Rp 650-an/hr</span>
+              <span class="select-card-sub">Rp 39.200 / 2 bln</span>
+            </button>
+            <button type="button" class="select-card" data-pkg="pro">
+              <span class="select-card-title">Pro</span>
+              <span class="pkg-price">Rp 1.000-an/hr</span>
+              <span class="select-card-sub">Rp 63.200 / 2 bln</span>
+            </button>
+            <button type="button" class="select-card" data-pkg="ultimate">
+              <span class="select-card-title">Ultimate</span>
+              <span class="pkg-price">Rp 1.700-an/hr</span>
+              <span class="select-card-sub">Rp 103.200 / 2 bln</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group row-2">
+          <div>
+            <label class="field-label" for="inputCatatan">Catatan Tracker <span class="field-hint">Tidak ikut terkirim</span></label>
+            <input type="text" id="inputCatatan" class="input" placeholder="Misal: Kenalan grup BRILink" autocomplete="off">
+          </div>
+          <div>
+            <label class="field-label" for="inputStatus">Status Saat Disimpan</label>
+            <select id="inputStatus">
+              <option value="sudah_dichat">Sudah Dichat</option>
+              <option value="respon">Respon / Tanya-Tanya</option>
+              <option value="trial">Lagi Trial 7 Hari</option>
+              <option value="lunas">Lunas (Founding Member)</option>
+              <option value="skip">Belum Minat / Skip</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="toggle-row" for="chkRahmatika">
+            <span>Sebut nama <strong>Rahmatika Cell</strong> (kesan lebih akrab &amp; nyata)</span>
+            <input type="checkbox" id="chkRahmatika" checked>
+          </label>
+        </div>
+      </div>
+
+      <!-- PANEL KANAN: PREVIEW & KIRIM -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="step-dot">2</span> Preview Pesan WA</div>
+          <button type="button" class="link-btn" id="btnSyncTemplate">Kembalikan ke Template</button>
+        </div>
+
+        <div class="wa-stage">
+          <div class="wa-bubble">
+            <textarea id="previewText" class="wa-textarea" spellcheck="false" aria-label="Isi pesan WhatsApp"></textarea>
+          </div>
+          <div class="preview-meta">
+            <span id="charCounter">0 karakter</span>
+            <span id="customEditBadge" style="display:none; color:#B45309; font-weight:600;">Mode edit manual aktif</span>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-wa" id="btnSendWA">
+            <span>Kirim &amp; Pilih Kontak di WA</span>
+          </button>
+          <button type="button" class="btn btn-primary" id="btnCopySave">
+            <span>Copy Teks &amp; Simpan</span>
+          </button>
+        </div>
+
+        <div class="sub-actions">
+          <button type="button" class="btn btn-outline" id="btnCopyOnly">Copy Teks Saja (Tanpa Simpan)</button>
+          <button type="button" class="btn btn-outline" id="btnSaveOnly">Simpan ke Tracker Saja</button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- SECTION BAWAH: TRACKER PROSPEK -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title"><span class="step-dot">3</span> Daftar Prospek Tersimpan &amp; Status</div>
+        <div class="toolbar-btns">
+          <button type="button" class="btn btn-outline" id="btnExportCSV">Export CSV</button>
+          <button type="button" class="btn btn-outline" id="btnExportJSON">Backup JSON</button>
+          <button type="button" class="btn btn-outline" id="btnImportJSON">Import JSON</button>
+          <input type="file" id="fileImport" accept="application/json" style="display:none;">
+        </div>
+      </div>
+
+      <div class="stats-grid" id="statsGrid">
+        <button type="button" class="stat-box active" data-filter="all">
+          <div class="stat-num" id="statAll">0</div>
+          <div class="stat-label">Semua Prospek</div>
+        </button>
+        <button type="button" class="stat-box" data-filter="sudah_dichat">
+          <div class="stat-num" id="statChat">0</div>
+          <div class="stat-label">Sudah Dichat</div>
+        </button>
+        <button type="button" class="stat-box" data-filter="respon">
+          <div class="stat-num" id="statRespon">0</div>
+          <div class="stat-label">Respon / Tanya</div>
+        </button>
+        <button type="button" class="stat-box" data-filter="trial">
+          <div class="stat-num" id="statTrial">0</div>
+          <div class="stat-label">Lagi Trial 7 Hr</div>
+        </button>
+        <button type="button" class="stat-box" data-filter="lunas">
+          <div class="stat-num" id="statLunas" style="color:#047857;">0</div>
+          <div class="stat-label">Lunas (Founding)</div>
+        </button>
+      </div>
+
+      <div class="tracker-toolbar">
+        <div class="search-wrap">
+          <input type="search" id="searchInput" class="input" placeholder="Cari nama kontak, nama toko, jenis bisnis, atau catatan...">
+        </div>
+        <select id="filterStatusSelect" style="width:auto; min-width:170px;">
+          <option value="all">Semua Status</option>
+          <option value="sudah_dichat">Sudah Dichat</option>
+          <option value="respon">Respon / Tanya-Tanya</option>
+          <option value="trial">Lagi Trial 7 Hari</option>
+          <option value="lunas">Lunas (Founding Member)</option>
+          <option value="skip">Belum Minat / Skip</option>
+        </select>
+      </div>
+
+      <div id="prospectList" class="prospect-list"></div>
+    </section>
+</section>
+
 </main>
 </div>
 
@@ -335,9 +600,11 @@ summary::-webkit-details-marker{display:none}summary::after{content:'+';font-siz
   </div>
 </div>
 <p id="msg" role="status"></p>
+<div id="toast" role="status" aria-live="polite"></div>
 <noscript><p class="note" style="margin:20px">Halaman admin membutuhkan JavaScript.</p></noscript>
 <script src="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.min.js"></script>
 <script src="assets/js/articles-store.js"></script>
 <script src="assets/js/admin.js"></script>
 <script src="assets/js/admin-ui.js"></script>
+<script src="assets/js/admin-wa.js"></script>
 </body></html>
